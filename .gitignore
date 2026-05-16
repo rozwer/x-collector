@@ -1,0 +1,50 @@
+# --- Override global .gitignore_global ---
+# This project intentionally tracks .claude/ and CLAUDE.md (they ARE the project)
+!.claude/
+!.claude/**
+!CLAUDE.md
+!AGENTS.md
+
+# Secrets (NEVER commit)
+secrets/
+.env
+.env.local
+
+# Runtime data
+data/
+output/
+.claude/state/
+.claude/settings.local.json
+.claude/sessions/
+.claude/memory/
+
+# Unrelated files left in working dir
+vocab_list.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# uv
+uv.lock.bak
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Playwright
+playwright-report/
+test-results/

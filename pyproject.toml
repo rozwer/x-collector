@@ -1,0 +1,41 @@
+[project]
+name = "x-collector"
+version = "0.1.0"
+description = "X (Twitter) posts collector with AI-agent-driven Japanese summarization to local markdown"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "playwright>=1.49",
+  "httpx>=0.28",
+  "trafilatura>=1.12,<2",
+  "pydantic>=2.10",
+  "python-dateutil>=2.9",
+  "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "pytest-httpx>=0.34",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pre-commit>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# --cov-fail-under は `just ci` 側で指定。日常の `just test` は閾値なしで実行できるように
+addopts = "--cov=src/x_collector --cov-report=term-missing"
